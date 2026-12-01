@@ -1,4 +1,123 @@
 @namespace("ru.yandex.practicum.kafka.telemetry.event")
 protocol HubEventProtocol {
+	/**
+		* Перечисление описывающее тип устройства.
+	*/
+	enum DeviceTypeAvro {
+		MOTION_SENSOR,
+		TEMPERATURE_SENSOR,
+		LIGHT_SENSOR,
+		CLIMATE_SENSOR,
+		SWITCH_SENSOR
+	}
 
+	/**
+		* Перечисление описывающее типы условий сценариев.
+ 	*/
+	enum ConditionTypeAvro {
+		MOTION,
+		LUMINOSITY,
+		SWITCH,
+		TEMPERATURE,
+		CO2LEVEL,
+		HUMIDITY
+	}
+
+	/**
+	  * перечисление, описывающее операторы,
+	  * которые допустимы для построения условий.
+ 	*/
+	enum ConditionOperationAvro {
+		EQUALS,
+		GREATER_THAN,
+		LOWER_THAN
+	}
+
+	/**
+	  * перечисление, описывающее типы действий.
+ 	*/
+	enum ActionTypeAvro {
+		ACTIVATE,
+		DEACTIVATE,
+		INVERSE,
+		SET_VALUE
+	}
+
+	/**
+	  * запись, описывающая событие добавления устройства.
+ 	*/
+	record DeviceAddedEventAvro {
+		/** Уникальный идентификатор устройства */
+		string id;
+		/** Тип устройства */
+		DeviceTypeAvro type;
+	}
+
+	/**
+	  * запись, описывающая событие удаления устройства.
+ 	*/
+	record DeviceRemovedEventAvro {
+		/** Уникальный идентификатор устройства */
+		string id;
+	}
+
+	/**
+	  * запись, описывающая условия активации сценария.
+ 	*/
+	record ScenarioConditionAvro {
+		/** Идентификатор устройства */
+		string sensor_id;
+		/** Тип условия */
+		ConditionTypeAvro type;
+		/** Операция, применяемая к условию */
+		ConditionOperationAvro operation;
+		/** Значение для сравнения в условиях. Может быть не задано, если неприменимо (null) или равно целому числу или значению логического типа (boolean) */
+		union{null, int, boolean} value = null;
+	}
+
+	/**
+	  * запись, описывающая действия, выполняемые устройством в рамках сценария.
+ 	*/
+	record DeviceActionAvro{
+		/** Идентификатор устройства */
+		string sensor_id;
+		/** Тип действия */
+		ActionTypeAvro type;
+		/** Значение, устанавливаемое при выполнении действия (если применимо) */
+		int? value = null;
+	}
+
+	/**
+	  * запись, описывающая событие добавления сценария.
+ 	*/
+	record ScenarioAddedEventAvro{
+		/** Уникальное название сценария */
+		string name;
+		/** Набор условий активации сценария */
+		array<ScenarioConditionAvro> conditions;
+		/** Набор действий, выполняемых при активации сценария */
+		array<DeviceActionAvro> actions;
+
+	}
+
+	/**
+	  * запись, описывающая событие удаления сценария.
+ 	*/
+	record ScenarioRemovedEventAvro {
+		/** Название сценария, уникальное в рамках хаба */
+		string name;
+	}
+
+	/**
+	  * запись, описывающая событие, происходящее в хабе.
+ 	*/
+	record HubEventAvro{
+		/** Идентификатор хаба */
+		string hub_id;
+		/** Метка времени события */
+		@logicalType("timestamp-millis")
+		long timestamp;
+		/** Поле, содержащее одно из возможных событий (добавление/удаление устройства, добавление/удаление сценария) */
+		union {DeviceAddedEventAvro,DeviceRemovedEventAvro,ScenarioAddedEventAvro,ScenarioRemovedEventAvro}payload;
+	}
 }
