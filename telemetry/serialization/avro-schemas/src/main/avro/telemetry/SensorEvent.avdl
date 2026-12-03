@@ -1,4 +1,61 @@
 @namespace("ru.yandex.practicum.kafka.telemetry.event")
 protocol SensorEventProtocol {
+	/**
+	  * запись, представляющая данные с климатического датчика.
+ 	*/
+	record ClimateSensorAvro {
+		/** Температура в градусах Цельсия */
+		int temperature_c;
+		/** Уровень влажности */
+		int humidity;
+		/** Уровень углекислого газа */
+		int co2_level;
+	}
 
+	record LightSensorAvro {
+		/** Качество сигнала связи */
+		int link_quality;
+		/** Уровень освещённости */
+		int luminosity;
+	}
+
+	record MotionSensorAvro {
+		/** Качество сигнала связи */
+		int link_quality;
+		/** Обнаружено ли движение */
+		boolean motion;
+		/** Уровень напряжения */
+		int voltage;
+	}
+
+	record SwitchSensorAvro {
+		/** Текущее состояние переключателя (включено/выключено) */
+		boolean state;
+	}
+
+	record TemperatureSensorAvro {
+		/** Идентификатор датчика */
+		string id;
+		/** Идентификатор хаба, к которому подключён датчик */
+		string hubId;
+		/** Метка времени, указывающая, когда произошло событие телеметрии */
+		@logicalType("timestamp-millis")
+		long timestamp;
+		/** Температура в градусах Цельсия */
+		int temperature_c;
+		/** Температура в градусах Фаренгейта */
+		int temperature_f;
+	}
+
+	record SensorEventAvro {
+		/** Идентификатор сенсора */
+		string id;
+		/** Идентификатор хаба, к которому подключён сенсор */
+		string hubId;
+		/** Метка времени, указывающая, когда произошло событие телеметрии */
+		@logicalType("timestamp-millis")
+		long timestamp;
+		/** Поле, содержащее данные события, представленные одной из записей */
+		union {ClimateSensorAvro,LightSensorAvro,MotionSensorAvro,SwitchSensorAvro,TemperatureSensorAvro} payload;
+	}
 }
