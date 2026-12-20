@@ -12,7 +12,7 @@ import ru.yandex.practicum.grpc.telemetry.event.HubEventProto;
  */
 @Component
 @RequiredArgsConstructor
-public class ScenarioRemovedEventHandler implements  HubEventHandler {
+public class ScenarioRemovedEventHandler implements HubEventHandler {
     private final CollectorService service;
 
     @Override
