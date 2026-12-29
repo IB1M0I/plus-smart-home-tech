@@ -3,4 +3,4 @@ spring:
     name: aggregator
   config:
     import:
-      - configserver:http://localhost:8888
+      configserver:http://localhost:8888
