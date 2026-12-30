@@ -6,6 +6,9 @@ import ru.yandex.practicum.inventory.entity.Inventory;
 
 import java.util.Optional;
 
+/**
+ * Репозиторий доступа к данным складских записей.
+ */
 @Repository
 public interface InventoryRepository extends JpaRepository<Inventory,Long>{
     Optional<Inventory> findByProductId(Long productId);

@@ -7,6 +7,12 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * JPA-сущность товара каталога.
+ * <p>
+ * Хранится в таблице {@code products}; связь с категорией —
+ * ManyToOne с ленивой загрузкой.
+ */
 @Entity
 @Table(name = "products")
 @Getter

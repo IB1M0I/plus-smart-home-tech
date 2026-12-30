@@ -6,6 +6,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * JPA-сущность складской записи товара.
+ * <p>
+ * Хранится в таблице {@code inventory}; {@code productId} ссылается
+ * на товар из product-service (межсервисная связь без FK).
+ * Поле {@code version} обеспечивает оптимистичную блокировку
+ * при конкурентном резервировании.
+ */
 @Entity
 @Table(name="inventory")
 @Getter

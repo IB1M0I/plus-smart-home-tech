@@ -5,6 +5,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * JPA-сущность категории товаров.
+ * <p>
+ * Хранится в таблице {@code categories}.
+ */
 @Entity
 @Table(name = "categories")
 @Getter
