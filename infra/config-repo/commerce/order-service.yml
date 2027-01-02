@@ -12,3 +12,7 @@ spring:
     # Пароль БД. Настоящий пароль передавай через окружение, не в Git.
     password: 12345
   # Параметры Spring Data JPA и Hibernate.
+
+  jpa:
+    hibernate:
+      ddl-auto: update

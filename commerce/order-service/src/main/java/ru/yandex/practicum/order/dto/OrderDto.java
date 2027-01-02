@@ -1,5 +1,8 @@
 package ru.yandex.practicum.order.dto;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,6 +23,7 @@ public record OrderDto(
 
         LocalDateTime createdAt,
 
+        @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
         List<OrderItemDto> items
 ) {
 }
