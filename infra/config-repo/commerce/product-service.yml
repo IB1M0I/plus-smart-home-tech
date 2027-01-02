@@ -1,0 +1,17 @@
+server:
+  port: 0
+
+# Настройки Spring Boot; объединяй с уже существующим блоком spring.
+spring:
+  # Подключение к БД через JDBC.
+  datasource:
+    # JDBC-адрес: поменяй хост, порт или имя БД для своего окружения.
+    url: jdbc:postgresql://localhost:5432/product_db
+    # Пользователь БД; для локальной разработки можно задать через окружение.
+    username: dbuser
+    # Пароль БД. Настоящий пароль передавай через окружение, не в Git.
+    password: 12345
+  # Параметры Spring Data JPA и Hibernate.
+  jpa:
+    hibernate:
+      ddl-auto: update
